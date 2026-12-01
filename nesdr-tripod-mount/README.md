@@ -62,3 +62,7 @@ openscad -o images/side-nut.png -D 'mount="nut"' -D '$fn=96' \
   --render --imgsize=1600,1200 --camera=0,0,0,75,0,295,0 --viewall --autocenter \
   --colorscheme=Tomorrow --projection=perspective src/nesdr-tripod-mount.scad
 ```
+
+## License
+
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): remixes welcome, please credit and share alike. See [LICENSE](../LICENSE).
