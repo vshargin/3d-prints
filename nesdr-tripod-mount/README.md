@@ -12,6 +12,10 @@ A 3D-printable holder that puts a Nooelec NESDR SMArt v5 RTL-SDR stick on a came
 | `stl/nesdr-tripod-mount-nut.stl` | A captive 1/4"-20 UNC hex nut slid in from the side of the foot | 1/4"-20 UNC nut (not M6: different pitch) |
 | `stl/nesdr-tripod-mount-insert.stl` | A heat-set brass insert pressed in from below | 1/4"-20 UNC heat-set insert, 8 mm OD × 8 mm |
 
+| Self-tapping | Captive nut | Heat-set insert |
+|---|---|---|
+| ![Self-tapping hole, from below](images/bottom-selftap.png) | ![Captive nut slot, from the end of the foot](images/side-nut.png) | ![Heat-set insert pocket, from below](images/bottom-insert.png) |
+
 Self-tapping: thread the screw in slowly the first time and don't overtighten. It's fine for the ~40 g stick and whip; print the nut or insert version if the thread ever strips.
 
 Insert: the pocket is 7.6 mm × 8.5 mm. Measure your insert's outer diameter first; the pocket should be OD − 0.4 mm. Press it in from below with a soldering iron (~240–250 °C for PETG) until flush, then hold a flat metal object on it for a few seconds so it sets square.
@@ -43,5 +47,18 @@ done
 
 On macOS without Homebrew, use `/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD` in place of `openscad`.
 
-![Captive nut variant](images/preview-nut.png)
-![Heat-set insert variant](images/preview-insert.png)
+To re-render the preview images in `images/` (zsh/bash):
+
+```bash
+for v in selftap nut insert; do
+  for view in preview:55,0,25 back:55,0,205 bottom:140,0,25; do
+    name=${view%%:*}; rot=${view#*:}
+    openscad -o "images/$name-$v.png" -D "mount=\"$v\"" -D '$fn=96' \
+      --render --imgsize=1600,1200 --camera=0,0,0,$rot,0 --viewall --autocenter \
+      --colorscheme=Tomorrow --projection=perspective src/nesdr-tripod-mount.scad
+  done
+done
+openscad -o images/side-nut.png -D 'mount="nut"' -D '$fn=96' \
+  --render --imgsize=1600,1200 --camera=0,0,0,75,0,295,0 --viewall --autocenter \
+  --colorscheme=Tomorrow --projection=perspective src/nesdr-tripod-mount.scad
+```
