@@ -31,8 +31,17 @@ Insert: the pocket is 7.6 mm × 8.5 mm. Measure your insert's outer diameter fir
 
 ## Source
 
-- `src/nesdr-tripod-mount.scad`: parametric OpenSCAD model. Set `mount = "selftap" | "nut" | "insert"` and adjust the clearances. Untested in OpenSCAD itself: check the render before printing.
-- `src/smooth.py`: the script that generated the STLs (signed distance field + marching cubes; needs numpy and scikit-image). Run `python3 src/smooth.py selftap|nut|insert`.
+`src/nesdr-tripod-mount.scad` is the parametric OpenSCAD model the STLs are rendered from. Set `mount = "selftap" | "nut" | "insert"` (or use OpenSCAD's Customizer) and adjust the stick size, clearance and hole dimensions to fit your hardware.
+
+To regenerate all three STLs from the repo's `nesdr-tripod-mount` folder:
+
+```bash
+for v in selftap nut insert; do
+  openscad -o "stl/nesdr-tripod-mount-$v.stl" -D "mount=\"$v\"" src/nesdr-tripod-mount.scad
+done
+```
+
+On macOS without Homebrew, use `/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD` in place of `openscad`.
 
 ![Captive nut variant](images/preview-nut.png)
 ![Heat-set insert variant](images/preview-insert.png)
