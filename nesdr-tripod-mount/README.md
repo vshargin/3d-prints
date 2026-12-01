@@ -2,6 +2,8 @@
 
 A 3D-printable holder that puts a Nooelec NESDR SMArt v5 RTL-SDR stick on a camera tripod (1/4"-20 screw). The stick stands upright in a ventilated sleeve: USB plug down through the bottom lip into a USB extension cable, SMA connector and antenna on top. The sleeve sits 45 mm off the tripod screw, so the extension cable's socket hangs beside the tripod head.
 
+Also on [Printables](https://www.printables.com/model/1937907-nesdr-smart-v5-tripod-mount-rtl-sdr-14-20) and [MakerWorld](https://makerworld.com/en/models/3727031-nesdr-smart-v5-tripod-mount-rtl-sdr-1-4-20) (with a ready-to-print Bambu Studio profile).
+
 ![Self-tapping variant](images/preview-selftap.png)
 
 ## Variants
